@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2580 -35 1100 1390"><defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        font-family: 'Aref_Menna', Aref_Menna;
+      }
+
+      .cls-1, .cls-3 {
+        font-size: 290.09px;
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-2);
+        filter: url(#drop-shadow-2);
+      }
+
+      .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        font-size: 690.82px;
+      }
+
+      .cls-5, .cls-12 {
+        fill: #0071bc;
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient);
+        filter: url(#drop-shadow-1);
+      }
+
+      .cls-13 {
+        isolation: isolate;
+      }
+
+      .cls-14 {
+        fill: none;
+        stroke: #000;
+        stroke-width: 8px;
+      }
+
+      .cls-14, .cls-15 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-16 {
+        letter-spacing: .02em;
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-8 {
+        fill: gray;
+      }
+
+      .cls-17 {
+        font-family: LBC-Bold, LBC;
+        font-weight: 700;
+      }
+
+      .cls-17, .cls-3 {
+        fill: #f15a24;
+      }
+
+      .cls-17, .cls-12 {
+        font-size: 165.93px;
+      }
+
+      .cls-18 {
+        letter-spacing: 0em;
+      }
+
+      .cls-9, .cls-15 {
+        fill: #231f20;
+      }
+
+      .cls-10 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-10, .cls-11 {
+        mix-blend-mode: color-dodge;
+      }
+
+      .cls-19 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-12 {
+        font-family: BillionDreams, 'Billion Dreams';
+      }
+
+      .cls-20 {
+        letter-spacing: 0em;
+      }
+
+      .cls-15 {
+        stroke: gray;
+        stroke-width: .25px;
+      }
+
+      .cls-21 {
+        letter-spacing: 0em;
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient-3);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="1719.37" y1="1948.49" x2="1865.63" y2="1948.49" gradientUnits="userSpaceOnUse">
+      <stop offset=".43" stop-color="#217db6"/>
+      <stop offset=".65" stop-color="#227cb4"/>
+      <stop offset=".73" stop-color="#297cb0"/>
+      <stop offset=".78" stop-color="#357ba8"/>
+      <stop offset=".83" stop-color="#467a9d"/>
+      <stop offset=".87" stop-color="#5c788f"/>
+      <stop offset=".9" stop-color="#77767d"/>
+      <stop offset=".94" stop-color="#987468"/>
+      <stop offset=".96" stop-color="#bd7250"/>
+      <stop offset=".99" stop-color="#e66f35"/>
+      <stop offset="1" stop-color="#f96e2a"/>
+    </linearGradient>
+    <filter id="drop-shadow-1" filterUnits="userSpaceOnUse">
+      <feOffset dx="7" dy="7"/>
+      <feGaussianBlur result="blur" stdDeviation="5"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-2" x1="1732.45" y1="1956.5" x2="1899.85" y2="1956.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#78b3ce"/>
+      <stop offset=".36" stop-color="#f96e2a"/>
+    </linearGradient>
+    <filter id="drop-shadow-2" filterUnits="userSpaceOnUse">
+      <feOffset dx="7" dy="7"/>
+      <feGaussianBlur result="blur-2" stdDeviation="5"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/>
+      <feComposite in2="blur-2" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-3" x1="3169.58" y1="625.94" x2="3107.42" y2="674.51" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0071bc"/>
+      <stop offset=".14" stop-color="#0071bc"/>
+      <stop offset="1" stop-color="#0071bc"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="2597.38" y1="578.86" x2="3379.35" y2="578.86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="aqua"/>
+      <stop offset=".04" stop-color="#00e7f3"/>
+      <stop offset=".09" stop-color="#00c7e4"/>
+      <stop offset=".16" stop-color="#00acd8"/>
+      <stop offset=".24" stop-color="#0096cd"/>
+      <stop offset=".32" stop-color="#0085c5"/>
+      <stop offset=".43" stop-color="#0079c0"/>
+      <stop offset=".58" stop-color="#0072bc"/>
+      <stop offset="1" stop-color="#0071bc"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="2988.15" y1="207.07" x2="2684.25" y2="-377.79" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f15a24"/>
+      <stop offset=".09" stop-color="#e95f2b"/>
+      <stop offset=".23" stop-color="#d36e3e"/>
+      <stop offset=".4" stop-color="#af865f"/>
+      <stop offset=".59" stop-color="#7ea88b"/>
+      <stop offset=".8" stop-color="#40d2c4"/>
+      <stop offset="1" stop-color="aqua"/>
+    </linearGradient>
+  </defs>
+  <path class="cls-11" d="m2988.59,304.91v151.53l190.38,248.66s132.1,143.75,46.62,326.36c0,0,233.12-81.59,139.87-363.27,0,0-132.1-196.21-229.23-273.91l-147.64-89.36Z" style="fill:url(#linear-gradient-3)"/>
+        <path class="cls-10" d="m3163.21,724.52s128.88,77.71,49.28,306.94h-405.59s-147.83-34.97-166.78-205.92V221.78s3.21-196.61,299.17-25.66c0,0-109.64,19.43-105.85,97.13v365.22s-18.88,73.82,49.31,77.71l280.47-11.66Z" style="fill:url(#linear-gradient-4)"/>
+        <path class="cls-7" d="m2686.61,90s403.49,5.13,749.72,656.44c0,0,133.59,279.5-144.49,361.55,0,0-199.02,25.64-258.99-17.95,0,0,106.32,156.42,294.44,133.34,0,0,318.97-28.21,291.71-479.51,0,0,7.11-369.24-465.36-674.38,0,0-251.64-169.24-467.02,20.51Z" style="fill:url(#linear-gradient-5)"/>
+      </svg>
