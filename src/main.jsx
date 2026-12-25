@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpLeft, ArrowUpRight, ArrowDown, Menu, X, Plus, Pencil, Trash2, LayoutDashboard, FolderOpen, Settings, Eye, Globe2, Sparkles, BookOpen, Layers3, MessageCircle, Mail, Instagram, Facebook, Check, ImagePlus, Users } from 'lucide-react';
 import './styles.css';
+import brandSymbol from '../do-design-da-symbol.svg';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
@@ -144,12 +145,12 @@ function App() {
           <div className="hero-buttons"><button className="primary-btn" onClick={()=>scrollTo('work')}>{t.view}<ArrowUpLeft size={18}/></button><button className="text-btn" onClick={()=>scrollTo('about')}>{rtl?'اعرفي أكتر':'About Hadeer'} <ArrowDown size={16}/></button></div>
           <div className="hero-note"><span>01 / 10</span><span className="note-line"/><span>{rtl?'تصميم ملازم • تنسيق كتب • هوية بصرية':'Book design • Editorial layout • Visual identity'}</span></div>
         </div>
-        <div className="hero-art reveal"><div className="glow glow-a"/><div className="glow glow-b"/><div className="orbit orbit-a"/><div className="orbit orbit-b"/>
-          <div className="floating-label label-one">INDESIGN<br/><b>LAYOUT</b></div><div className="floating-label label-two">DESIGN<br/><b>DETAILS</b></div>
-          <div className="hero-cover cover-orange"><span>FINAL REVISION</span><strong>CHEMISTRY</strong><small>BOOK DESIGN · 2026</small></div>
-          <div className="hero-cover cover-blue"><span>EDUCATIONAL SERIES</span><strong>مراجعة<br/>نهائية</strong><small>HADEER IBRAHIM</small></div>
-          <div className="hero-cover cover-cream"><span>ENGLISH</span><strong>REVISION<br/>BOOK</strong><small>DESIGNED TO LEARN</small></div>
-          <div className="hero-stamp">IDEAS<br/><b>INTO</b><br/>PAGES</div>
+        <div className="hero-art reveal" style={{display:'grid',placeItems:'center',minHeight:360,perspective:900}}>
+          <div style={{position:'relative',width:'min(72%,340px)',transformStyle:'preserve-3d',filter:'drop-shadow(12px 18px 0 #123e72)',transition:'transform 120ms ease-out'}}
+            onPointerMove={e=>{if(e.pointerType==='mouse'){const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*24}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*20}deg)`;}}}
+            onPointerLeave={e=>{e.currentTarget.style.transform='rotateX(0deg) rotateY(0deg)';}}>
+            <img src={brandSymbol} alt="Do Design Da" style={{display:'block',width:'100%',height:'auto',transform:'translateZ(24px)'}}/>
+          </div>
         </div>
         <div className="scroll-cue">SCROLL TO EXPLORE <span/></div>
       </section>
