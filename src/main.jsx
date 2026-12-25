@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpLeft, ArrowUpRight, ArrowDown, Menu, X, Plus, Pencil, Trash2, LayoutDashboard, FolderOpen, Settings, Eye, Globe2, Sparkles, BookOpen, Layers3, MessageCircle, Mail, Instagram, Facebook, Check, ImagePlus, Users } from 'lucide-react';
 import './styles.css';
-import brandSymbol from '../do-design-da-symbol.svg';
+import brandSymbol from '../do-design-da-symbol-color.svg';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
