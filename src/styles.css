@@ -354,3 +354,44 @@ footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-bet
 @media(max-width:850px){.reference-hero{min-height:680px;height:calc(100svh - 65px)}.reference-hero .hero-type{inset:20% 2% 28%;gap:12%}.reference-hero .hero-type span{font-size:15vw}.reference-hero .hero-logo-wrap{width:min(45vw,350px)!important}.reference-hero .hero-copy{width:48%;right:5%}}
 @media(max-width:650px){.reference-hero{min-height:720px;height:auto;padding:0 5% 30px;display:flex;flex-direction:column;justify-content:flex-end}.reference-hero .hero-type{inset:12% 2% auto;height:240px;gap:12%;align-items:center}.reference-hero .hero-type span{font-size:15vw;transform:scaleY(1.7)}.reference-hero .hero-art{height:410px!important;top:0!important;bottom:auto!important}.reference-hero .hero-logo-wrap{width:min(53vw,260px)!important;max-height:70%!important}.reference-hero .hero-logo-wrap img{max-height:280px!important}.reference-hero .hero-copy{position:relative;right:auto;bottom:auto;width:100%;text-align:right;z-index:4;margin-top:360px}.reference-hero .hero-copy h1{font-size:40px}.reference-hero .hero-reference-tags{inset:5% 5% auto;font-size:11px;gap:8px}.reference-hero .hero-floating{inset:10% 20% auto}.reference-hero .hero-floating span{width:34px;font-size:16px}.reference-hero .hero-note{margin-top:18px}.reference-hero .scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.reference-hero .hero-floating span{animation:none}.reference-hero .hero-logo-wrap{transition:none!important}}
+
+/* Hero V4: full-height logo, name behind, subtle horizontal tilt */
+.reference-hero {height:calc(100svh - 72px); min-height:650px; max-height:850px; overflow:hidden; isolation:isolate}
+.reference-hero .hero-type {inset:0 2.5% 0!important; width:95%!important; height:100%!important; display:grid!important; grid-template-columns:1fr 1fr; gap:0!important; align-items:center; justify-items:center; direction:ltr; z-index:0!important; overflow:visible!important; color:#e4ecff; opacity:.9}
+.reference-hero .hero-type span {display:block; font-family:Impact,'Arial Narrow',sans-serif; font-weight:900; font-size:clamp(72px,12.6vw,205px)!important; line-height:.82; letter-spacing:-.055em; white-space:nowrap; transform:scaleY(1.65)!important; transform-origin:center; text-shadow:0 5px 25px #06102150}
+.reference-hero .hero-type span:last-child {color:#c4d7fa}
+.reference-hero .hero-art {position:absolute!important; inset:0!important; width:100%!important; height:100%!important; min-height:0!important; margin:0!important; display:grid!important; place-items:center!important; z-index:2!important; perspective:1400px!important; pointer-events:none!important; opacity:1!important; transform:none!important}
+.reference-hero .hero-logo-wrap {--hero-tilt:0deg; width:auto!important; height:92%!important; max-height:none!important; max-width:80%!important; aspect-ratio:1100/1390; display:grid; place-items:center; margin:0!important; filter:drop-shadow(0 18px 22px #0008)!important; transform:rotateY(var(--hero-tilt))!important; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.22,.61,.36,1)!important; will-change:transform; pointer-events:none!important}
+.reference-hero .hero-logo-wrap img {display:block; width:100%!important; height:100%!important; max-height:none!important; max-width:none!important; object-fit:contain; transform:none!important; filter:drop-shadow(0 0 9px #4d79c13d)}
+.reference-hero .hero-floating {inset:8% 27% auto; z-index:3; opacity:.85}
+.reference-hero .hero-floating span {width:clamp(34px,4vw,55px); font-size:clamp(16px,2vw,26px); animation:none!important}
+.reference-hero .hero-copy {z-index:4; right:5%; bottom:5%; width:min(390px,31%); text-align:right}
+.reference-hero .hero-copy h1 {font-size:clamp(25px,3vw,46px); line-height:1.18; text-shadow:0 3px 16px #080e20}
+.reference-hero .hero-copy .hero-intro {font-size:11px; line-height:1.65}
+.reference-hero .hero-buttons {margin-top:12px}
+.reference-hero .hero-note {margin-top:12px}
+@media(max-width:850px){.reference-hero{min-height:600px}.reference-hero .hero-type span{font-size:12.2vw!important}.reference-hero .hero-copy{width:35%;right:4%}}
+@media(max-width:650px){.reference-hero{height:760px;min-height:700px;max-height:none;display:block;padding:0}.reference-hero .hero-type{inset:0 2% auto!important;height:390px!important;gap:0!important;grid-template-columns:1fr 1fr;align-items:center}.reference-hero .hero-type span{font-size:12vw!important;transform:scaleY(1.8)!important}.reference-hero .hero-art{height:410px!important;top:0!important;bottom:auto!important}.reference-hero .hero-logo-wrap{height:92%!important;width:auto!important;max-width:78%!important;transform:none!important}.reference-hero .hero-floating{inset:7% 23% auto}.reference-hero .hero-copy{position:absolute;right:6%;bottom:5%;width:88%;text-align:right;margin:0}.reference-hero .hero-copy h1{font-size:36px}.reference-hero .hero-copy .hero-intro{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.reference-hero .hero-logo-wrap{transform:none!important;transition:none!important}}
+
+
+/* Hero V5: name wings angled inward toward the central logo */
+.reference-hero .hero-type{
+  perspective: 1050px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+.reference-hero .hero-type span{
+  transform: rotateY(28deg) scaleY(1.65)!important;
+  transform-origin: left center!important;
+  backface-visibility: hidden;
+}
+.reference-hero .hero-type span:last-child{
+  transform: rotateY(-28deg) scaleY(1.65)!important;
+  transform-origin: right center!important;
+}
+@media(max-width:650px){
+  .reference-hero .hero-type{perspective:700px}
+  .reference-hero .hero-type span{transform:rotateY(24deg) scaleY(1.8)!important}
+  .reference-hero .hero-type span:last-child{transform:rotateY(-24deg) scaleY(1.8)!important}
+}
