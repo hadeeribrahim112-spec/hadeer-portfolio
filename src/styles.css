@@ -261,3 +261,21 @@ footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-bet
   .hero-art > div { width:min(52%,190px)!important; margin:0!important; filter:drop-shadow(0 12px 16px #0005)!important; z-index:2; }
   .hero-art > div > img { max-height:none; filter:drop-shadow(0 0 10px #527de05c); }
 }
+
+/* Hero logo v3: oversized brand mark */
+@media (min-width: 651px) {
+ .hero { position:relative; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:0; direction:ltr; }
+ .hero-copy { position:relative; grid-column:2; grid-row:1; z-index:3; direction:rtl; text-align:right; pointer-events:none; }
+ .hero-copy a,.hero-copy button { pointer-events:auto; }
+ .hero-art { position:relative; grid-column:1; grid-row:1; width:100%; height:clamp(520px,75vh,800px); min-height:0!important; overflow:visible; z-index:1; pointer-events:none; }
+ .hero-art::before { width:110%; max-width:none; aspect-ratio:1; background:radial-gradient(circle,#284b9a42,transparent 70%); filter:blur(25px); }
+ .hero-art::after { display:none; }
+ .hero-art > div { width:clamp(500px,85vw,1150px)!important; max-width:none!important; margin:0!important; transform:translate(-8%,0)!important; transform-origin:center; filter:drop-shadow(0 18px 24px #0005)!important; }
+ .hero-art > div > img { display:block; width:100%!important; max-width:none!important; max-height:90%!important; object-fit:contain; filter:drop-shadow(0 0 16px #416ed04a); transform:none!important; }
+}
+@media (max-width:650px) {
+ .hero-art { height:380px; min-height:0!important; overflow:hidden; }
+ .hero-art::after { display:none; }
+ .hero-art > div { width:120%!important; max-width:none!important; }
+ .hero-art > div > img { width:100%!important; max-height:100%!important; object-fit:contain; }
+}
