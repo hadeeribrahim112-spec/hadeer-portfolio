@@ -279,3 +279,78 @@ footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-bet
  .hero-art > div { width:120%!important; max-width:none!important; }
  .hero-art > div > img { width:100%!important; max-height:100%!important; object-fit:contain; }
 }
+
+/* Hero correction: full visible mark, bounded to the left visual column */
+@media (min-width: 651px) {
+  .hero { overflow: hidden; isolation: isolate; }
+  .hero-art {
+    position: absolute !important;
+    inset: 5% auto 5% 3% !important;
+    width: 46% !important;
+    height: 90% !important;
+    min-height: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    transform: none !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+  }
+  .hero-art::before, .hero-art::after { display: none !important; }
+  .hero-art > div {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    filter: drop-shadow(0 12px 20px #0004) !important;
+    pointer-events: none !important;
+  }
+  .hero-art > div > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hero-copy { z-index: 3; }
+}
+@media (max-width: 650px) {
+  .hero-art { height: min(76vw, 400px) !important; opacity: 1 !important; overflow: hidden !important; }
+  .hero-art::before, .hero-art::after { display: none !important; }
+  .hero-art > div { width: 100% !important; height: 100% !important; transform: none !important; }
+  .hero-art > div > img { width: 100% !important; height: 100% !important; max-height: 100% !important; object-fit: contain !important; transform: none !important; }
+}
+
+/* Reference-inspired hero: giant editorial type behind centered brand mark */
+.reference-hero{isolation:isolate;overflow:hidden;min-height:650px;height:min(790px,calc(100svh - 72px));padding:40px 5%;display:block;background:radial-gradient(ellipse at 50% 48%,#183566 0%,#0d1c38 36%,#080e20 72%);position:relative}
+.reference-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(120deg,transparent 45%,#508bce20 52%,transparent 61%);pointer-events:none}
+.reference-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070e1e55,transparent 30%,transparent 70%,#070e1e55),linear-gradient(0deg,#080e20 0%,transparent 24%);pointer-events:none}
+.reference-hero .hero-type{position:absolute;z-index:0;inset:12% 3% 20%;display:flex;justify-content:space-between;align-items:center;direction:ltr;pointer-events:none;overflow:hidden;gap:18%;color:#e9f0ff;opacity:.9}
+.reference-hero .hero-type span{font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-weight:900;font-size:clamp(70px,15vw,225px);line-height:.8;letter-spacing:-.055em;white-space:nowrap;transform:scaleY(1.55);transform-origin:center}
+.reference-hero .hero-type span:last-child{color:#c4d7fa}
+.reference-hero .hero-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;display:grid!important;place-items:center!important;transform:none!important;z-index:2!important;pointer-events:none;opacity:1!important;perspective:1100px!important}
+.reference-hero .hero-art::before,.reference-hero .hero-art::after{display:none!important}
+.reference-hero .hero-logo-wrap{width:min(37vw,470px)!important;max-width:75vw!important;max-height:72%!important;margin:0!important;filter:drop-shadow(0 24px 22px #0009)!important;pointer-events:auto;z-index:2}
+.reference-hero .hero-logo-wrap img{display:block;width:100%!important;height:auto;max-height:min(65vh,500px)!important;object-fit:contain;transform:translateZ(24px);filter:drop-shadow(0 0 12px #5d8eff50)}
+.reference-hero .hero-copy{position:absolute;z-index:4;right:6%;bottom:7%;width:min(430px,42%);max-width:none;text-align:right;direction:rtl;pointer-events:auto}
+.reference-hero .hero-copy h1{font-size:clamp(29px,3.6vw,58px);line-height:1.16;margin:10px 0;color:white;text-shadow:0 3px 16px #080e20}
+.reference-hero .hero-copy .eyebrow{justify-content:flex-start;color:#ff9a53}
+.reference-hero .hero-copy .hero-intro{font-size:12px;line-height:1.7;margin-left:auto;color:#d1dbef;text-shadow:0 2px 10px #080e20}
+.reference-hero .hero-buttons{margin-top:15px;gap:14px;justify-content:flex-start}
+.reference-hero .hero-note{margin-top:14px;font-size:9px;justify-content:flex-start}
+.reference-hero .hero-reference-tags{position:absolute;z-index:3;inset:8% 7% auto;display:flex;justify-content:space-between;gap:20px;color:#d3e3ff;font:italic 18px Georgia,serif;pointer-events:none}
+.reference-hero .hero-reference-tags span:nth-child(2){color:#ff9a53}
+.reference-hero .hero-floating{position:absolute;inset:14% 22% auto;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.reference-hero .hero-floating span{display:grid;place-items:center;width:clamp(38px,5vw,70px);aspect-ratio:1;border-radius:15px;border:1px solid #ffffff55;background:linear-gradient(145deg,#293c62,#0b1328);color:#ff9a53;font:bold clamp(17px,2.5vw,33px) Arial;box-shadow:0 12px 25px #0009;transform:rotate(-12deg);animation:heroFloat 5s ease-in-out infinite}
+.reference-hero .hero-floating span:nth-child(2){color:#79b8ff;animation-delay:-1.5s;transform:rotate(10deg)}
+.reference-hero .hero-floating span:nth-child(3){color:#ff86ba;animation-delay:-3s;transform:rotate(-8deg)}
+@keyframes heroFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.reference-hero .scroll-cue{z-index:4}
+@media(max-width:850px){.reference-hero{min-height:680px;height:calc(100svh - 65px)}.reference-hero .hero-type{inset:20% 2% 28%;gap:12%}.reference-hero .hero-type span{font-size:15vw}.reference-hero .hero-logo-wrap{width:min(45vw,350px)!important}.reference-hero .hero-copy{width:48%;right:5%}}
+@media(max-width:650px){.reference-hero{min-height:720px;height:auto;padding:0 5% 30px;display:flex;flex-direction:column;justify-content:flex-end}.reference-hero .hero-type{inset:12% 2% auto;height:240px;gap:12%;align-items:center}.reference-hero .hero-type span{font-size:15vw;transform:scaleY(1.7)}.reference-hero .hero-art{height:410px!important;top:0!important;bottom:auto!important}.reference-hero .hero-logo-wrap{width:min(53vw,260px)!important;max-height:70%!important}.reference-hero .hero-logo-wrap img{max-height:280px!important}.reference-hero .hero-copy{position:relative;right:auto;bottom:auto;width:100%;text-align:right;z-index:4;margin-top:360px}.reference-hero .hero-copy h1{font-size:40px}.reference-hero .hero-reference-tags{inset:5% 5% auto;font-size:11px;gap:8px}.reference-hero .hero-floating{inset:10% 20% auto}.reference-hero .hero-floating span{width:34px;font-size:16px}.reference-hero .hero-note{margin-top:18px}.reference-hero .scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){.reference-hero .hero-floating span{animation:none}.reference-hero .hero-logo-wrap{transition:none!important}}

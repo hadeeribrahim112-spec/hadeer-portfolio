@@ -142,18 +142,21 @@ function App() {
       <div className="top-actions"><button className="lang-btn" onClick={()=>setLang(rtl?'en':'ar')}><Globe2 size={15}/>{t.language}</button><button className="admin-link" onClick={()=>setPage('dashboard')}><LayoutDashboard size={15}/>{t.admin}</button><button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)}>{mobileOpen?<X/>:<Menu/>}</button></div>
     </header>
     <main>
-      <section className="hero" id="top">
+      <section className="hero reference-hero" id="top">
+        <div className="hero-type" aria-hidden="true"><span>GRAPHIC</span><span>DESIGNER</span></div>
+        <div className="hero-reference-tags" aria-hidden="true"><span>Editorial Design</span><span>Visual Identity</span><span>Educational Design</span></div>
         <div className="hero-copy reveal"><div className="eyebrow"><span className="eyebrow-dot"/>{t.eyebrow}</div><h1>{content.headline.split('\n').map((line,i)=><React.Fragment key={i}>{line}{i===0&&<br/>}</React.Fragment>)}</h1><p className="hero-intro">{content.intro}</p>
           <div className="hero-buttons"><button className="primary-btn" onClick={()=>scrollTo('work')}>{t.view}<ArrowUpLeft size={18}/></button><button className="text-btn" onClick={()=>scrollTo('about')}>{rtl?'اعرفي أكتر':'About Hadeer'} <ArrowDown size={16}/></button></div>
           <div className="hero-note"><span>01 / 10</span><span className="note-line"/><span>{rtl?'تصميم ملازم • تنسيق كتب • هوية بصرية':'Book design • Editorial layout • Visual identity'}</span></div>
         </div>
         <div className="hero-art reveal" style={{display:'grid',placeItems:'center',minHeight:360,perspective:900}}>
-          <div style={{position:'relative',width:'min(72%,340px)',transformStyle:'preserve-3d',filter:'drop-shadow(12px 18px 0 #123e72)',transition:'transform 120ms ease-out'}}
+          <div className="hero-logo-wrap" style={{position:'relative',width:'min(72%,340px)',transformStyle:'preserve-3d',filter:'drop-shadow(12px 18px 0 #123e72)',transition:'transform 120ms ease-out'}}
             onPointerMove={e=>{if(e.pointerType==='mouse'){const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*24}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*20}deg)`;}}}
             onPointerLeave={e=>{e.currentTarget.style.transform='rotateX(0deg) rotateY(0deg)';}}>
             <img src={brandSymbol} alt="Do Design Da" style={{display:'block',width:'100%',height:'auto',transform:'translateZ(24px)'}}/>
           </div>
         </div>
+        <div className="hero-floating" aria-hidden="true"><span>Ai</span><span>Ps</span><span>Id</span></div>
         <div className="scroll-cue">SCROLL TO EXPLORE <span/></div>
       </section>
       <div className="ticker"><div>{Array.from({length:4},(_,i)=><span key={i}>BOOK DESIGN <b>✳</b> EDUCATIONAL LAYOUT <b>✳</b> TEACHER VISUALS <b>✳</b> CLEAR COMMUNICATION <b>✳</b> </span>)}</div></div>
