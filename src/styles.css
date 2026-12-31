@@ -205,3 +205,34 @@ footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-bet
 @media (prefers-reduced-motion: reduce) {
   .hero-art > div { transition: none !important; }
 }
+
+/* Portfolio gallery upgrade */
+.project-modal-expanded{width:min(1180px,96vw);grid-template-columns:1.35fr .85fr;overflow:auto;max-height:92vh}
+.project-modal-expanded .modal-art{display:block;overflow:visible;background:radial-gradient(ellipse at 25% 0%,#29358155,transparent 65%),#080f20;min-height:420px}
+.gallery-section{padding:24px;width:100%}
+.gallery-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0 22px;color:#ff9a53;font-size:12px;letter-spacing:1px}
+.gallery-heading small{color:#aebbd3;letter-spacing:0}
+.modal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0}
+.gallery-tile{position:relative;display:block;border:1px solid #ffffff22;border-radius:12px;padding:0;background:#101a32;overflow:hidden;cursor:zoom-in;animation:galleryReveal .55s ease both}
+.gallery-tile:first-child{grid-column:1/-1}
+.gallery-tile:nth-child(2){animation-delay:.07s}.gallery-tile:nth-child(3){animation-delay:.14s}.gallery-tile:nth-child(4){animation-delay:.21s}
+.modal-gallery .gallery-tile .modal-photo{display:block;width:100%;height:auto;max-height:480px;min-height:0;object-fit:contain;border:0;border-radius:0;background:#0b1326;transition:transform .4s ease}
+.gallery-tile:hover .modal-photo{transform:scale(1.04)}
+.gallery-tile:hover{border-color:#ff7417}
+.gallery-zoom,.gallery-index{position:absolute;background:#0b1326d9;color:white;border-radius:20px;padding:7px;transition:opacity .25s,transform .25s}
+.gallery-zoom{right:10px;top:10px;opacity:0;transform:translateY(5px)}
+.gallery-tile:hover .gallery-zoom,.gallery-tile:focus-visible .gallery-zoom{opacity:1;transform:none}
+.gallery-index{left:10px;bottom:10px;font-size:10px}
+@keyframes galleryReveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.image-viewer{position:fixed;inset:0;z-index:1000;background:#02040bf2;backdrop-filter:blur(14px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:18px;animation:viewerIn .3s ease;color:white;direction:ltr}
+@keyframes viewerIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.viewer-toolbar{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 12px;font-size:13px}
+.viewer-toolbar>div,.viewer-nav{display:flex;gap:8px}
+.viewer-toolbar button,.viewer-nav button{display:grid;place-items:center;border:1px solid #ffffff33;background:#101a32;color:white;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:25px}
+.viewer-toolbar button:hover,.viewer-nav button:hover{background:#ff7417;color:#081020}
+.viewer-stage{overflow:auto;display:block;text-align:center;touch-action:pan-x pan-y}
+.viewer-stage img{display:block;max-width:none;object-fit:contain;margin:auto;cursor:zoom-in;animation:viewerIn .3s ease}
+.viewer-nav{justify-content:center;padding-top:12px}
+.gallery-edit-item .ghost-btn:disabled{opacity:.3}
+@media(max-width:700px){.project-modal-expanded{grid-template-columns:1fr}.gallery-section{padding:15px}.modal-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-heading{flex-wrap:wrap}.image-viewer{padding:10px}.viewer-toolbar button,.viewer-nav button{width:42px;height:42px}.gallery-zoom{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gallery-tile,.image-viewer,.viewer-stage img{animation:none}.gallery-tile .modal-photo{transition:none}}
