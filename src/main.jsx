@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpLeft, ArrowUpRight, ArrowDown, Menu, X, Plus, Pencil, Trash2, LayoutDashboard, FolderOpen, Settings, Eye, Globe2, Sparkles, BookOpen, Layers3, MessageCircle, Mail, Instagram, Facebook, Check, ImagePlus, Users } from 'lucide-react';
 import './styles.css';
-import brandSymbol from '../do-design-da-symbol-color.svg';
+import brandSymbol from './hero-logo.svg';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
@@ -142,22 +142,23 @@ function App() {
       <div className="top-actions"><button className="lang-btn" onClick={()=>setLang(rtl?'en':'ar')}><Globe2 size={15}/>{t.language}</button><button className="admin-link" onClick={()=>setPage('dashboard')}><LayoutDashboard size={15}/>{t.admin}</button><button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)}>{mobileOpen?<X/>:<Menu/>}</button></div>
     </header>
     <main>
-      <section className="hero reference-hero" id="top"
-        onPointerMove={e=>{if(e.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=e.currentTarget.getBoundingClientRect();const logo=e.currentTarget.querySelector('.hero-logo-wrap');if(logo){const x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2)));logo.style.setProperty('--hero-tilt',`${x*5}deg`);}}}
-        onPointerLeave={e=>{const logo=e.currentTarget.querySelector('.hero-logo-wrap');if(logo)logo.style.setProperty('--hero-tilt','0deg');}}>
-        <div className="hero-type" aria-hidden="true"><span>HADEER</span><span>IBRAHIM</span></div>
-        <div className="hero-reference-tags" aria-hidden="true"><span>Editorial Design</span><span>Visual Identity</span><span>Educational Design</span></div>
-        <div className="hero-copy reveal"><div className="eyebrow"><span className="eyebrow-dot"/>{t.eyebrow}</div><h1>{content.headline.split('\n').map((line,i)=><React.Fragment key={i}>{line}{i===0&&<br/>}</React.Fragment>)}</h1><p className="hero-intro">{content.intro}</p>
-          <div className="hero-buttons"><button className="primary-btn" onClick={()=>scrollTo('work')}>{t.view}<ArrowUpLeft size={18}/></button><button className="text-btn" onClick={()=>scrollTo('about')}>{rtl?'اعرفي أكتر':'About Hadeer'} <ArrowDown size={16}/></button></div>
-          <div className="hero-note"><span>01 / 10</span><span className="note-line"/><span>{rtl?'تصميم ملازم • تنسيق كتب • هوية بصرية':'Book design • Editorial layout • Visual identity'}</span></div>
-        </div>
-        <div className="hero-art reveal" style={{display:'grid',placeItems:'center',minHeight:360,perspective:900}}>
-          <div className="hero-logo-wrap" style={{position:'relative',width:'min(72%,340px)',transformStyle:'preserve-3d',filter:'drop-shadow(12px 18px 0 #123e72)',transition:'transform 120ms ease-out'}}>
-            <img src={brandSymbol} alt="Do Design Da" style={{display:'block',width:'100%',height:'auto',transform:'translateZ(24px)'}}/>
+      <section className="hx" id="top" dir="ltr">
+        <h1 className="hx-sr">Hadeer Ibrahem</h1>
+        <div className="hx-stage">
+          <svg className="hx-word left" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="294" textLength="600" lengthAdjust="spacingAndGlyphs">HADEER</text></svg>
+          <svg className="hx-word right" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="294" textLength="600" lengthAdjust="spacingAndGlyphs">IBRAHEM</text></svg>
+          <span className="hx-tag t1">Graphic Designer</span><span className="hx-tag t2">#books #branding</span><span className="hx-tag t3">#posters</span><span className="hx-tag t4">#education</span>
+          <div className="hx-ring" aria-hidden="true"><span className="hx-card c1">Ai</span><span className="hx-card c2">Ps</span><span className="hx-card c3">Ai</span><span className="hx-card c4">Id</span><span className="hx-card c5">Ps</span><span className="hx-card c6">Id</span></div>
+          <div className="hx-logo"
+            onPointerMove={e=>{if(e.pointerType==='mouse'){const r=e.currentTarget.getBoundingClientRect();e.currentTarget.firstChild.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*24}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*20}deg)`;}}}
+            onPointerLeave={e=>{e.currentTarget.firstChild.style.transform='';}}>
+            <img src={brandSymbol} alt="Do Design Da"/>
           </div>
         </div>
-        <div className="hero-floating" aria-hidden="true"><span>Ai</span><span>Ps</span><span>Id</span></div>
-        <div className="scroll-cue">SCROLL TO EXPLORE <span/></div>
+        <div className="hx-foot" dir={rtl?'rtl':'ltr'}>
+          <p>{content.headline.replace('\n',' ')}</p>
+          <div><button className="primary-btn" onClick={()=>scrollTo('work')}>{t.view}<ArrowUpLeft size={18}/></button><button className="text-btn" onClick={()=>scrollTo('about')}>{rtl?'اعرفي أكتر':'About Hadeer'} <ArrowDown size={16}/></button></div>
+        </div>
       </section>
       <div className="ticker"><div>{Array.from({length:4},(_,i)=><span key={i}>BOOK DESIGN <b>✳</b> EDUCATIONAL LAYOUT <b>✳</b> TEACHER VISUALS <b>✳</b> CLEAR COMMUNICATION <b>✳</b> </span>)}</div></div>
       <section className="about-section" id="about"><div className="about-label reveal"><span>02 — ABOUT HADEER</span><Sparkles size={18}/></div><div className="about-content reveal"><div className="section-kicker">{rtl?'هدير إبراهيم · القاهرة':'HADEER IBRAHIM · CAIRO'}</div><h2>{content.about}</h2><p>{content.aboutText}</p><div className="about-signature">HADEER <b>IBRAHIM</b> <span>· GRAPHIC DESIGNER</span></div></div><div className="about-shape"><div className="about-orbit"/><div className="about-monogram">H<span>.</span></div><span className="about-tag">DESIGN WITH PURPOSE</span></div></section>
