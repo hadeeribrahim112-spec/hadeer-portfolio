@@ -148,7 +148,7 @@ function App() {
           <svg className="hx-word left" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="294" textLength="600" lengthAdjust="spacingAndGlyphs">HADEER</text></svg>
           <svg className="hx-word right" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="294" textLength="600" lengthAdjust="spacingAndGlyphs">IBRAHEM</text></svg>
           <span className="hx-tag t1">Graphic Designer</span><span className="hx-tag t2">#books #branding</span><span className="hx-tag t3">#posters</span><span className="hx-tag t4">#education</span>
-          <div className="hx-ring" aria-hidden="true"><span className="hx-card c1">Ai</span><span className="hx-card c2">Ps</span><span className="hx-card c3">Ai</span><span className="hx-card c4">Id</span><span className="hx-card c5">Ps</span><span className="hx-card c6">Id</span></div>
+          <div className="hx-ring" aria-hidden="true"><span className="hx-card c1">Ai</span><span className="hx-card c2">Ps</span><span className="hx-card c3">Ai</span><span className="hx-card c4">Id</span><span className="hx-card c5">Ps</span><span className="hx-card c6">Id</span><span className="hx-card c7">Ps</span><span className="hx-card c8">Ai</span><span className="hx-card c9">Id</span><span className="hx-card c10">Ai</span></div>
           <div className="hx-logo"
             onPointerMove={e=>{if(e.pointerType==='mouse'){const r=e.currentTarget.getBoundingClientRect();e.currentTarget.firstChild.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*24}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*20}deg)`;}}}
             onPointerLeave={e=>{e.currentTarget.firstChild.style.transform='';}}>

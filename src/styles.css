@@ -357,33 +357,42 @@ footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-bet
 
 /* ===== Hero: HADEER [logo] IBRAHEM ===== */
 .hx{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:calc(100svh - 82px);min-height:620px;max-height:900px;background:radial-gradient(ellipse at 50% 42%,#21508a 0%,#0d2244 38%,#050914 78%)}
-.hx::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(118deg,#9cc4ff30,transparent 34%),linear-gradient(242deg,#9cc4ff30,transparent 34%)}
+.hx::after{content:'';position:absolute;inset:0;z-index:0;background:conic-gradient(from 100deg at 0 0,transparent,#b9d4ff26 22deg,transparent 45deg),conic-gradient(from 215deg at 100% 0,transparent,#b9d4ff26 22deg,transparent 45deg);pointer-events:none}
+.hx::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(118deg,#9cc4ff18,transparent 34%),linear-gradient(242deg,#9cc4ff18,transparent 34%)}
 .hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hx-stage{position:relative;flex:1;min-height:0}
-.hx-word{position:absolute;top:17%;width:41%;height:64%;overflow:visible;fill:#cfe0ff;font-family:'Anton',Impact,sans-serif;font-size:350px}
-.hx-word.left{left:2%;transform-origin:left;transform:perspective(900px) rotateY(32deg)}
-.hx-word.right{right:2%;transform-origin:right;transform:perspective(900px) rotateY(-32deg)}
-.hx-logo{position:absolute;z-index:3;left:50%;bottom:2%;translate:-50% 0;width:min(34vw,420px);height:74%;perspective:900px}
+.hx-word{position:absolute;z-index:1;top:28%;width:50%;height:60%;overflow:visible;fill:#cfe0ff;font-family:'Anton',Impact,sans-serif;font-size:350px}
+.hx-word.left{left:4%;transform-origin:left;transform:perspective(1800px) rotateY(24deg)}
+.hx-word.right{right:4%;transform-origin:right;transform:perspective(1800px) rotateY(-24deg)}
+.hx-logo{position:absolute;z-index:3;left:50%;bottom:16%;translate:-50% 0;width:min(30vw,500px);height:60%;perspective:900px}
 .hx-logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 24px #000a);transition:transform .12s ease-out}
 .hx-ring{position:absolute;inset:0;pointer-events:none;direction:ltr}
-.hx-card{position:absolute;z-index:4;display:grid;place-items:center;width:clamp(44px,6vw,86px);aspect-ratio:1;border-radius:18px;border:1px solid #ffffff80;background:linear-gradient(145deg,#ffffff38,#ffffff0a);backdrop-filter:blur(8px);box-shadow:0 16px 30px #0008,inset 0 1px 0 #ffffff70;font:800 clamp(17px,2.4vw,34px) 'DM Sans',sans-serif;color:#ff9a28;rotate:var(--r);animation:hx-float 6s ease-in-out infinite}
-.hx-card.c1{left:28%;top:28%;--r:-14deg}
-.hx-card.c2{left:35%;top:8%;--r:-8deg;color:#62c4ff;animation-delay:-1s}
-.hx-card.c3{left:calc(50% - clamp(22px,3vw,43px));top:2%;--r:0deg;animation-delay:-2s}
-.hx-card.c4{right:35%;top:8%;--r:8deg;color:#ff79ad;animation-delay:-3s}
-.hx-card.c5{right:28%;top:28%;--r:14deg;color:#62c4ff;animation-delay:-4s}
-.hx-card.c6{right:31%;top:54%;--r:-10deg;color:#ff79ad;z-index:2;scale:.7;opacity:.7;animation-delay:-5s}
+.hx-card{position:absolute;z-index:4;display:grid;place-items:center;width:clamp(44px,6vw,86px);aspect-ratio:1;border-radius:18px;border:1px solid #ffffff80;background:linear-gradient(145deg,#1d3563e0,#0a1430d0);backdrop-filter:blur(8px);box-shadow:0 16px 30px #0008,inset 0 1px 0 #ffffff70;font:800 clamp(17px,2.4vw,34px) 'DM Sans',sans-serif;color:#ff9a28;rotate:var(--r);animation:hx-float 6s ease-in-out infinite}
+.hx-card.c1{left:30%;top:46%;--r:-16deg;animation-delay:-0.0s}
+.hx-card.c2{left:31.5%;top:25%;--r:-14deg;animation-delay:-0.7s}
+.hx-card.c3{left:38%;top:11%;--r:-8deg;animation-delay:-1.4s}
+.hx-card.c4{left:47.3%;top:3%;--r:0deg;animation-delay:-2.1s}
+.hx-card.c5{left:57%;top:11%;--r:8deg;animation-delay:-2.8s}
+.hx-card.c6{left:63.5%;top:25%;--r:14deg;animation-delay:-3.5s}
+.hx-card.c7{left:65%;top:46%;--r:16deg;animation-delay:-4.2s}
+.hx-card.c8{left:36%;top:22%;--r:12deg}.hx-card.c9{left:59%;top:32%;--r:-12deg}.hx-card.c10{left:53.5%;top:19%;--r:10deg}
+.hx-card.c8,.hx-card.c9,.hx-card.c10{z-index:2;scale:.75;opacity:.75}
+.hx-card:nth-child(3n+2){color:#62c4ff}.hx-card:nth-child(3n+1){color:#ff9a28}.hx-card:nth-child(3n){color:#ff79ad}
 @keyframes hx-float{50%{translate:0 -10px}}
 .hx-tag{position:absolute;z-index:3;color:#fff;font:italic 400 clamp(13px,1.5vw,22px) Georgia,serif}
-.hx-tag.t1{left:7%;top:12%;rotate:8deg}.hx-tag.t2{right:7%;top:12%;rotate:-8deg}.hx-tag.t3{left:9%;bottom:10%;rotate:-7deg}.hx-tag.t4{right:9%;bottom:10%;rotate:7deg}
-.hx-foot{position:relative;z-index:5;text-align:center;padding:10px 6% 28px}
+.hx-tag.t1{left:9%;top:20%;rotate:9deg}.hx-tag.t2{right:9%;top:20%;rotate:-9deg}.hx-tag.t3{left:12%;bottom:3%;rotate:-8deg}.hx-tag.t4{right:12%;bottom:3%;rotate:8deg}
+.hx-foot{position:absolute;z-index:5;left:0;right:0;bottom:0;text-align:center;padding:50px 6% 22px;background:radial-gradient(ellipse 28% 100% at 50% 100%,#050914 35%,transparent)}
 .hx-foot p{margin:0 0 16px;font-size:clamp(16px,1.8vw,24px);font-weight:600;color:#fff}
 .hx-foot>div{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:22px}
 @media(max-width:650px){
 .hx{height:calc(100svh - 68px);min-height:640px;max-height:760px}
+.hx-foot{position:relative;padding:0 6% 24px;background:none}
+.hx-card.c8,.hx-card.c9,.hx-card.c10{display:none}
+.hx-card.c6{scale:1;opacity:1;z-index:4}
+.hx-card.c7{left:8%;top:55%}
 .hx-word{left:5%!important;right:auto!important;width:90%;height:21%;transform:none!important}
 .hx-word.left{top:6%}.hx-word.right{top:76%}
 .hx-logo{width:64%;height:36%;bottom:29%}
-.hx-card.c1{left:5%;top:33%}.hx-card.c2{left:16%;top:28%}.hx-card.c3{top:28%}.hx-card.c4{right:16%;top:28%}.hx-card.c5{right:5%;top:33%}.hx-card.c6{right:8%;top:55%}
+.hx-card.c1{left:5%;top:33%}.hx-card.c2{left:16%;top:28%}.hx-card.c3{left:44%;top:27%}.hx-card.c4{left:72%;top:28%}.hx-card.c5{left:83%;top:43%}.hx-card.c6{left:auto;right:5%;top:33%}
 .hx-tag.t1{top:2%}.hx-tag.t2{top:2%}.hx-tag.t3,.hx-tag.t4{display:none}}
 @media(prefers-reduced-motion:reduce){.hx-card{animation:none}}
