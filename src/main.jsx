@@ -219,24 +219,39 @@ function Service({icon,num,title,desc}) { return <article className="service-car
 function ProjectModal({project:p,lang,onClose}) {
  const ar=lang==='ar';
  const images=[...new Set([p.image_url,...(p.gallery||[])].filter(Boolean))];
- const [active,setActive]=useState(null),[zoom,setZoom]=useState(1);
- const touch=React.useRef(null);
- const show=i=>{if(!images.length)return;setActive((i+images.length)%images.length);setZoom(1)};
- const closeViewer=()=>{setActive(null);setZoom(1)};
- useEffect(()=>{
-   const key=e=>{if(e.key==='Escape'){if(active!==null)closeViewer();else onClose()}if(active!==null&&e.key==='ArrowRight')show(active+1);if(active!==null&&e.key==='ArrowLeft')show(active-1)};
-   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
- },[active,images.length,onClose]);
- useEffect(()=>{if(active===null)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before}},[active]);
- return <div className="modal-backdrop" onClick={onClose}><div className="project-modal project-modal-expanded" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={onClose} aria-label="Close"><X/></button><div className="modal-art" style={{'--project-color':p.color}}>{images.length?<div className="gallery-section"><div className="gallery-heading"><span>PROJECT GALLERY</span><small>{ar?'اضغطي على أي صورة لرؤية التفاصيل':'Click an image to see the details'}</small></div><div className="modal-gallery">{images.map((url,i)=><button type="button" className="gallery-tile" onClick={()=>show(i)} key={url} aria-label={`${ar?'تكبير الصورة':'Open image'} ${i+1}`}><img className="modal-photo" src={url} alt={`${p.title} ${i+1}`} loading="lazy"/><span className="gallery-zoom"><ImagePlus size={20}/></span><span className="gallery-index">{String(i+1).padStart(2,'0')}</span></button>)}</div></div>:<ProjectArtwork project={p}/>}</div><div className="modal-copy"><span>{ar?(p.subject||p.arCategory):p.category} · {p.year}</span><h2>{ar?p.arTitle:p.title}</h2><p>{ar?p.arDescription:p.description}</p>{(ar?p.caseStudyAr:p.caseStudyEn)&&<div className="case-study-copy"><h3>{ar?'فكرة المشروع':'Case study'}</h3><p>{ar?p.caseStudyAr:p.caseStudyEn}</p></div>}{p.palette&&<div className="case-study-copy"><h3>{ar?'الألوان المستخدمة':'Color palette'}</h3><p>{p.palette}</p></div>}{p.fonts&&<div className="case-study-copy"><h3>{ar?'الخطوط':'Typography'}</h3><p>{p.fonts}</p></div>}{p.designElements&&<div className="case-study-copy"><h3>{ar?'العناصر والفريمات':'Visual elements'}</h3><p>{p.designElements}</p></div>}</div></div>
- {active!==null&&<div className="image-viewer" role="dialog" aria-modal="true" aria-label={ar?'عارض الصور':'Image viewer'} onClick={e=>{e.stopPropagation();closeViewer()}}>
- <div className="viewer-toolbar" onClick={e=>e.stopPropagation()}><span>{String(active+1).padStart(2,'0')} / {String(images.length).padStart(2,'0')}</span><div><button onClick={()=>setZoom(v=>Math.max(1,v-.5))} aria-label="Zoom out">−</button><button onClick={()=>setZoom(v=>Math.min(3,v+.5))} aria-label="Zoom in">+</button><button onClick={closeViewer} aria-label="Close"><X/></button></div></div>
- <div className="viewer-stage" onClick={e=>e.stopPropagation()} onTouchStart={e=>{touch.current=e.touches[0].clientX}} onTouchEnd={e=>{if(touch.current===null||zoom!==1)return;const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>50)show(active+(d<0?1:-1));touch.current=null}}>
- <img key={active} src={images[active]} alt={`${p.title} ${active+1}`} style={{width:`${zoom*100}%`,height:`${zoom*100}%`}} onClick={()=>setZoom(v=>v===1?2:1)}/></div>
- {images.length>1&&<div className="viewer-nav" onClick={e=>e.stopPropagation()}><button onClick={()=>show(active-1)} aria-label="Previous image">‹</button><button onClick={()=>show(active+1)} aria-label="Next image">›</button></div>}
- </div>}
- </div>}
-
+ const wide=()=>window.matchMedia('(min-width: 901px)').matches;
+ const [index,setIndex]=useState(0),[zoom,setZoom]=useState(false),[isWide,setWide]=useState(wide),[spread,setSpread]=useState(p.type==='book');
+ const touch=React.useRef(null), strip=React.useRef(null);
+ const rtl=p.type==='book'||ar;
+ const two=spread&&isWide;
+ const start=two&&index>0?index-((index-1)%2):index;
+ const shown=two&&start>0?images.slice(start,start+2):images.slice(start,start+1);
+ const last=start+shown.length>=images.length;
+ const go=i=>{setIndex(Math.max(0,Math.min(images.length-1,i)));setZoom(false)};
+ const next=()=>{if(!last)go(start+shown.length)}, prev=()=>go(two?start-2:start-1);
+ useEffect(()=>{const key=e=>{if(e.key==='Escape')onClose();if(e.key===(rtl?'ArrowLeft':'ArrowRight'))next();if(e.key===(rtl?'ArrowRight':'ArrowLeft'))prev()};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)});
+ useEffect(()=>{const before=document.body.style.overflow;document.body.style.overflow='hidden';const resize=()=>setWide(wide());window.addEventListener('resize',resize);return()=>{document.body.style.overflow=before;window.removeEventListener('resize',resize)}},[]);
+ useEffect(()=>{strip.current?.children[start]?.scrollIntoView({block:'nearest',inline:'nearest'})},[start]);
+ const info=[[ar?'عن المشروع':'About',ar?p.arDescription:p.description],[ar?'دراسة الحالة':'Case study',ar?p.caseStudyAr:p.caseStudyEn],[ar?'الألوان':'Palette',p.palette],[ar?'الخطوط':'Fonts',p.fonts],[ar?'عناصر التصميم':'Design elements',p.designElements]].filter(x=>x[1]);
+ const order=()=>{onClose();setTimeout(()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}),80)};
+ return <div className="pv" role="dialog" aria-modal="true" aria-label={ar?p.arTitle:p.title} dir={ar?'rtl':'ltr'}>
+  <header className="pv-head"><div><span>{ar?p.arCategory:p.category} · {p.year}</span><h2>{ar?p.arTitle:p.title}</h2></div>
+   <div className="pv-tools">{images.length>1&&isWide&&<button onClick={()=>{setSpread(!spread);setZoom(false)}}>{spread?(ar?'صفحة':'Single'):(ar?'صفحتين':'Spread')}</button>}{images.length>0&&<button aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?(ar?'تصغير':'Fit'):(ar?'تكبير':'Zoom')}</button>}<button onClick={onClose} aria-label={ar?'إغلاق':'Close'}><X size={20}/></button></div></header>
+  <div className="pv-body">
+   <aside className="pv-info">{info.map(([title,text])=><section key={title}><h3>{title}</h3><p>{text}</p></section>)}<button className="pv-order" onClick={order}>{ar?'اطلب تصميم مشابه':'Request a similar design'}</button></aside>
+   <div className="pv-main">
+    <div className="pv-stage" dir={rtl?'rtl':'ltr'}>
+     {images.length>1&&<button className="pv-arrow" onClick={prev} disabled={start===0} aria-label={ar?'السابق':'Previous'}>{rtl?'›':'‹'}</button>}
+     <div className={`pv-pages${zoom?' zoomed':''}`} onTouchStart={e=>{touch.current=e.touches.length===1?e.touches[0].clientX:null}} onTouchEnd={e=>{if(zoom||touch.current===null)return;const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>50)((d>0)===rtl?next:prev)()}}>
+      {images.length?shown.map((url,n)=><img key={url} src={url} alt={`${p.title} ${start+n+1}`} onClick={()=>setZoom(!zoom)}/>):<ProjectArtwork project={p}/>}
+     </div>
+     {images.length>1&&<button className="pv-arrow" onClick={next} disabled={last} aria-label={ar?'التالي':'Next'}>{rtl?'‹':'›'}</button>}
+    </div>
+    {images.length>1&&<div className="pv-strip" dir={rtl?'rtl':'ltr'} ref={strip}>{images.map((url,i)=><button key={url} className={i>=start&&i<start+shown.length?'on':''} onClick={()=>go(i)} aria-label={`${ar?'صورة':'Image'} ${i+1}`}><img src={url} alt="" loading="lazy"/></button>)}</div>}
+   </div>
+  </div>
+ </div>
+}
 function Dashboard({lang,setLang,projects,saveProjects,siteSettings,saveSiteSettings,onExit,onSignOut}) {
  const ar=lang==='ar'; const [tab,setTab]=useState('projects'); const [form,setForm]=useState(null); const [notice,setNotice]=useState(''); const [settingsForm,setSettingsForm]=useState({...defaultContent,...siteSettings}); const [busy,setBusy]=useState(false);
  useEffect(()=>setSettingsForm({...defaultContent,...siteSettings}),[siteSettings]);
